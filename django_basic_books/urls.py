@@ -23,4 +23,5 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("current_time/", views.get_current_datetime),
     path("books/", views.get_books),
+    path("books/random/", views.get_random_book),
 ]
