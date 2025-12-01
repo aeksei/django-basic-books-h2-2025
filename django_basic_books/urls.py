@@ -21,5 +21,6 @@ from simple_app import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("current_time/", views.get_current_datetime)
+    path("current_time/", views.get_current_datetime),
+    path("books/", views.get_books),
 ]

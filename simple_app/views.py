@@ -1,6 +1,8 @@
 from datetime import datetime
 
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
+
+from simple_app.models import BOOKS
 
 
 def get_current_datetime(request: HttpRequest) -> HttpResponse:
@@ -18,3 +20,10 @@ def get_current_datetime(request: HttpRequest) -> HttpResponse:
     return HttpResponse(html)
 
 
+def get_books(request: HttpRequest) -> JsonResponse:
+    """Получение списка всех книг."""
+    return JsonResponse(
+        BOOKS,
+        safe=False,
+        json_dumps_params={"ensure_ascii": False}
+    )
